@@ -3,55 +3,42 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TASHKENT LIFE</title>
 <style>
-body {
-  margin: 0;
-  background: #101820;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-header {
-  padding: 25px;
-  background: #202d38;
-  color: #ffd600;
-  font-size: 28px;
-  font-weight: bold;
-}
-.car {
-  font-size: 110px;
-  margin-top: 45px;
-}
-h1 { color: #ffd600; }
-p { font-size: 18px; }
-button {
-  background: #ffd600;
-  color: #111;
-  border: none;
-  padding: 17px 35px;
-  border-radius: 12px;
-  font-size: 20px;
-  font-weight: bold;
-  margin: 25px;
-}
-footer {
-  margin-top: 50px;
-  padding: 20px;
-  color: #aaa;
-}
+body{margin:0;text-align:center;font-family:Arial;background:#b8e6ff}
+header{background:#087b35;color:white;padding:15px}
+#game{height:60vh;background:#75b95b;position:relative;overflow:hidden}
+.road{position:absolute;left:25%;width:50%;height:100%;background:#555}
+.line{position:absolute;left:49%;height:100%;border-left:5px dashed white}
+.car{position:absolute;bottom:25px;left:43%;font-size:65px}
+button{padding:14px;margin:5px;border:0;border-radius:10px;background:#087b35;color:white;font-size:17px}
 </style>
 </head>
 <body>
-<header>🚕 TASHKENT LIFE</header>
-<div class="car">🚕</div>
-<h1>TOSHKENT SIZNI KUTMOQDA!</h1>
-<p>Sariq Chevrolet Cobalt taksida shahar bo‘ylab sayohat qiling!</p>
-<button onclick="alert('TASHKENT LIFE o‘yini tez orada!')">
-O‘YINNI BOSHLASH
-</button>
-<footer>© 2026 TASHKENT LIFE</footer>
+<header><h1>🚕 TASHKENT LIFE</h1><p>Toshkent shahri</p></header>
+<p>💰 Pul: <span id="money">10000</span> so'm</p>
+<div id="game">
+<div class="road"></div><div class="line"></div>
+<div class="car" id="car">🚕</div>
+</div>
+<button onclick="move(-20)">⬅️ Chap</button>
+<button onclick="move(20)">O‘ng ➡️</button>
+<button onclick="work()">👤 Yo‘lovchi olish</button>
+<p id="message">Xush kelibsiz!</p>
+<script>
+let money=10000,pos=43;
+function move(n){
+pos=Math.max(26,Math.min(65,pos+n));
+document.getElementById("car").style.left=pos+"%";
+}
+function work(){
+money+=5000;
+document.getElementById("money").innerText=money;
+document.getElementById("message").innerText="🎉 Yo‘lovchi yetkazildi! +5000 so‘m";
+}
+</script>
 </body>
 </html>
+
 
